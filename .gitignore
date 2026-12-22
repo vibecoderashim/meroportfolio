@@ -1,0 +1,14 @@
+node_modules
+node_modules.initial-broken
+dist
+.output
+.tanstack
+.nitro
+.wrangler
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+# Canonical HTTPS + www 301 Redirect & SPA/SSR Fallback Rules (Apache / cPanel)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS and www.ashimshrestha.info.np canonical host (301 permanent redirect)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^ashimshrestha\.info\.np$ [NC]
+  RewriteRule ^(.*)$ https://www.ashimshrestha.info.np/$1 [R=301,L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

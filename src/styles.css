@@ -1,0 +1,213 @@
+@import "@fontsource/dm-sans/latin-400.css";
+@import "@fontsource/dm-sans/latin-500.css";
+@import "@fontsource/dm-sans/latin-700.css";
+@import "@fontsource/space-grotesk/latin-600.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "tailwindcss" source(none);
+@source "../src";
+
+@theme inline {
+  --font-display: "Anton", Impact, "Arial Narrow", "Space Grotesk", sans-serif;
+  --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-studio: #141518;
+  --color-studio-elevated: #1c1e24;
+  --color-cream: #f4e3a3;
+  --color-gold: #f5b841;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #141518;
+    color: #f4f4f5;
+    font-size: 16px;
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  body {
+    background-color: #141518;
+    color: #f4f4f5;
+    font-family: var(--font-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  a,
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* Editorial Matte Charcoal Studio Canvas */
+.studio-canvas {
+  background-color: #141518;
+  background-image:
+    radial-gradient(60% 55% at 22% 18%, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(50% 50% at 82% 85%, rgba(244, 227, 163, 0.055) 0%, rgba(244, 227, 163, 0) 70%);
+}
+
+.studio-canvas-alt {
+  background-color: #181a1f;
+  background-image:
+    radial-gradient(55% 50% at 78% 20%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(45% 45% at 15% 80%, rgba(245, 184, 65, 0.05) 0%, rgba(245, 184, 65, 0) 70%);
+}
+
+/* Creative 3D Bidirectional Scroll-Fold Effect (GPU transform & opacity only) */
+.fold-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.fold-panel {
+  transition:
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.fold-panel[data-fold="visible"] {
+  opacity: 1;
+  transform: rotateX(0deg) translate3d(0, 0, 0) scale(1);
+}
+
+.fold-panel[data-fold="folded-bottom"] {
+  opacity: 0.12;
+  transform-origin: center top;
+  transform: rotateX(16deg) translate3d(0, 52px, -36px) scale(0.95);
+}
+
+.fold-panel[data-fold="folded-top"] {
+  opacity: 0.12;
+  transform-origin: center bottom;
+  transform: rotateX(-16deg) translate3d(0, -48px, -36px) scale(0.95);
+}
+
+/* Monumental condensed display headline */
+.display-type {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: #f4f4f5;
+}
+
+/* Signature white-outlined pill */
+.pdf-pill {
+  border: 2px solid rgba(244, 244, 245, 0.88);
+  border-radius: 9999px;
+  color: #f4f4f5;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.pdf-pill:hover {
+  background-color: #f4e3a3;
+  border-color: #f4e3a3;
+  color: #141518;
+  transform: translateY(-2px);
+}
+
+/* Tactile GPU-only hover micro-interactions */
+.card-lift {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    opacity 180ms ease;
+  will-change: transform;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+}
+
+.btn-press {
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-press:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn-press:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Vertical rotated EDUCATION display typography */
+.vertical-display {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Modal transitions (GPU only) */
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-fade {
+  animation: modal-fade 160ms ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: modal-in 210ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fold-panel[data-fold="folded-bottom"],
+  .fold-panel[data-fold="folded-top"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
